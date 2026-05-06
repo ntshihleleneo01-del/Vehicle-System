@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.shape.Rectangle?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.vehicless.controller.WorkshopController"
+            prefHeight="700" prefWidth="1200"
+            style="-fx-background-color: linear-gradient(145deg, #f5f0ff 0%, #e8e0ff 50%, #f0eaff 100%);">
+
+    <VBox spacing="0" AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0"
+          AnchorPane.rightAnchor="0" AnchorPane.bottomAnchor="0">
+
+        <MenuBar style="-fx-background-color: white; -fx-border-color: #d4af37; -fx-border-width: 0 0 1 0;">
+            <Menu text="FILE">
+                <MenuItem text="Refresh" onAction="#refreshAllData"/>
+                <SeparatorMenuItem/>
+                <MenuItem text="Logout" onAction="#handleLogout"/>
+                <SeparatorMenuItem/>
+                <MenuItem text="Exit" onAction="#handleExit"/>
+            </Menu>
+            <Menu text="TOOLS">
+                <MenuItem text="Customer Queries" onAction="#openQueryManagement"/>
+                <MenuItem text="Payment Center" onAction="#openPaymentCenter"/>
+            </Menu>
+            <Menu text="HELP">
+                <MenuItem text="About" onAction="#showAbout"/>
+            </Menu>
+        </MenuBar>
+
+        <HBox alignment="CENTER_LEFT" spacing="15"
+              style="-fx-background-color: linear-gradient(to right, #d4af37, #f0c060, #d4af37); -fx-padding: 18 25;">
+            <Text text="W" style="-fx-font-size: 28px; -fx-fill: #2c1a4a;"/>
+            <Text text="WORKSHOP ELITE" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-fill: #2c1a4a; -fx-letter-spacing: 2px;" HBox.hgrow="ALWAYS"/>
+            <Button text="LOGOUT" onAction="#handleLogout"
+                    style="-fx-background-color: #2c1a4a; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 25; -fx-background-radius: 20; -fx-cursor: hand;"/>
+        </HBox>
+
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+            <VBox spacing="20" style="-fx-padding: 25;">
+
+                <!-- Vehicles Section -->
+                <VBox spacing="10" style="-fx-background-color: white; -fx-background-radius: 20; -fx-border-color: #d4af37; -fx-border-width: 1; -fx-border-radius: 20; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(100,60,120,0.08), 10, 0, 0, 2);">
+
+                    <Text text="ALL REGISTERED VEHICLES" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-fill: #9b59b6; -fx-letter-spacing: 1px;"/>
+                    <Rectangle style="-fx-fill: linear-gradient(to right, #d4af37, #9b59b6);" width="80" height="2"/>
+
+                    <HBox spacing="10">
+                        <TextField fx:id="searchVehicleField" promptText="SEARCH VEHICLES..." style="-fx-background-color: #faf5ff; -fx-border-color: #d4af37; -fx-border-radius: 12; -fx-padding: 10;" HBox.hgrow="ALWAYS"/>
+                        <Button text="SEARCH" onAction="#searchVehicles" style="-fx-background-color: #1a472a; -fx-text-fill: white; -fx-padding: 8 20; -fx-background-radius: 12; -fx-cursor: hand;"/>
+                        <Button text="RESET" onAction="#resetSearch" style="-fx-background-color: #64748b; -fx-text-fill: white; -fx-padding: 8 20; -fx-background-radius: 12; -fx-cursor: hand;"/>
+                    </HBox>
+
+                    <TableView fx:id="vehicleTable" prefHeight="250" style="-fx-background-color: #faf5ff; -fx-border-color: #d4af37; -fx-border-radius: 12;">
+                        <columns>
+                            <TableColumn fx:id="colVehicleId" text="ID" prefWidth="50"/>
+                            <TableColumn fx:id="colRegNo" text="REGISTRATION" prefWidth="120"/>
+                            <TableColumn fx:id="colMake" text="MAKE" prefWidth="100"/>
+                            <TableColumn fx:id="colModel" text="MODEL" prefWidth="100"/>
+                            <TableColumn fx:id="colYear" text="YEAR" prefWidth="60"/>
+                            <TableColumn fx:id="colColor" text="COLOR" prefWidth="70"/>
+                            <TableColumn fx:id="colOwnerName" text="OWNER" prefWidth="150"/>
+                            <TableColumn fx:id="colVehicleStatus" text="STATUS" prefWidth="80"/>
+                        </columns>
+                    </TableView>
+
+                    <VBox spacing="5" style="-fx-background-color: #faf5ff; -fx-border-color: #d4af37; -fx-border-radius: 12; -fx-padding: 10;">
+                        <Text text="SELECTED VEHICLE:" style="-fx-font-size: 11px; -fx-fill: #9b59b6; -fx-font-weight: bold;"/>
+                        <Label fx:id="selectedVehicleLabel" text="None selected" style="-fx-text-fill: #2c1a4a;"/>
+                    </VBox>
+
+                </VBox>
+
+                <!-- Service Form and History -->
+                <HBox spacing="20">
+
+                    <!-- Service Form (Left) -->
+                    <VBox spacing="15" prefWidth="420" style="-fx-background-color: white; -fx-background-radius: 20; -fx-border-color: #d4af37; -fx-border-width: 1; -fx-border-radius: 20; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(100,60,120,0.08), 10, 0, 0, 2);">
+
+                        <Text text="ADD SERVICE RECORD" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-fill: #9b59b6; -fx-letter-spacing: 1px;"/>
+                        <Rectangle style="-fx-fill: linear-gradient(to right, #d4af37, #9b59b6);" width="80" height="2"/>
+
+                        <VBox spacing="12">
+                            <DatePicker fx:id="serviceDatePicker" promptText="SERVICE DATE" style="-fx-background-color: #faf5ff; -fx-border-color: #d4af37; -fx-border-radius: 12; -fx-padding: 8;"/>
+                            <ComboBox fx:id="serviceTypeCombo" promptText="SERVICE TYPE" style="-fx-background-color: #faf5ff; -fx-border-color: #d4af37; -fx-border-radius: 12; -fx-padding: 8;"/>
+                            <TextArea fx:id="descriptionArea" promptText="DESCRIPTION" prefHeight="80" style="-fx-background-color: #faf5ff; -fx-border-color: #d4af37; -fx-border-radius: 12; -fx-padding: 8;"/>
+                            <TextField fx:id="costField" promptText="COST (M)" style="-fx-background-color: #faf5ff; -fx-border-color: #d4af37; -fx-border-radius: 12; -fx-padding: 8;"/>
+                            <TextField fx:id="workshopField" promptText="WORKSHOP NAME" style="-fx-background-color: #faf5ff; -fx-border-color: #d4af37; -fx-border-radius: 12; -fx-padding: 8;"/>
+                            <TextField fx:id="mechanicField" promptText="MECHANIC NAME" style="-fx-background-color: #faf5ff; -fx-border-color: #d4af37; -fx-border-radius: 12; -fx-padding: 8;"/>
+                            <DatePicker fx:id="nextServiceDatePicker" promptText="NEXT SERVICE" style="-fx-background-color: #faf5ff; -fx-border-color: #d4af37; -fx-border-radius: 12; -fx-padding: 8;"/>
+                            <Button text="ADD SERVICE" onAction="#addService" style="-fx-background-color: #1a472a; -fx-text-fill: white; -fx-padding: 10; -fx-background-radius: 12; -fx-cursor: hand;"/>
+                        </VBox>
+                    </VBox>
+
+                    <!-- Service History (Right) -->
+                    <VBox spacing="15" HBox.hgrow="ALWAYS" style="-fx-background-color: white; -fx-background-radius: 20; -fx-border-color: #d4af37; -fx-border-width: 1; -fx-border-radius: 20; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(100,60,120,0.08), 10, 0, 0, 2);">
+
+                        <Text text="SERVICE HISTORY" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-fill: #9b59b6; -fx-letter-spacing: 1px;"/>
+                        <Rectangle style="-fx-fill: linear-gradient(to right, #d4af37, #9b59b6);" width="80" height="2"/>
+
+                        <TableView fx:id="serviceTable" prefHeight="350" style="-fx-background-color: #faf5ff; -fx-border-color: #d4af37; -fx-border-radius: 12;">
+                            <columns>
+                                <TableColumn fx:id="colServiceId" text="ID" prefWidth="50"/>
+                                <TableColumn fx:id="colServiceDate" text="DATE" prefWidth="90"/>
+                                <TableColumn fx:id="colServiceType" text="TYPE" prefWidth="100"/>
+                                <TableColumn fx:id="colServiceDesc" text="DESCRIPTION" prefWidth="180"/>
+                                <TableColumn fx:id="colServiceCost" text="COST (M)" prefWidth="70"/>
+                                <TableColumn fx:id="colServicePaymentStatus" text="PAYMENT" prefWidth="80"/>
+                                <TableColumn fx:id="colWorkshopName" text="WORKSHOP" prefWidth="100"/>
+                                <TableColumn fx:id="colMechanicName" text="MECHANIC" prefWidth="100"/>
+                                <TableColumn fx:id="colNextServiceDate" text="NEXT SERVICE" prefWidth="90"/>
+                            </columns>
+                        </TableView>
+
+                        <HBox spacing="10">
+                            <Button text="REFRESH" onAction="#refreshServiceHistory" style="-fx-background-color: #1a472a; -fx-text-fill: white; -fx-padding: 8 15; -fx-background-radius: 12; -fx-cursor: hand;"/>
+                            <Button text="UPDATE" onAction="#updateService" style="-fx-background-color: #d4af37; -fx-text-fill: #2c1a4a; -fx-padding: 8 15; -fx-background-radius: 12; -fx-cursor: hand;"/>
+                            <Button text="DELETE" onAction="#deleteService" style="-fx-background-color: #dc3545; -fx-text-fill: white; -fx-padding: 8 15; -fx-background-radius: 12; -fx-cursor: hand;"/>
+                        </HBox>
+                    </VBox>
+
+                </HBox>
+
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <ProgressBar fx:id="progressBar" prefWidth="300" style="-fx-accent: #9b59b6;"/>
+                    <Label fx:id="statusLabel" text="READY" style="-fx-text-fill: #9b59b6; -fx-font-weight: bold;"/>
+                </HBox>
+
+            </VBox>
+        </ScrollPane>
+
+    </VBox>
+</AnchorPane>

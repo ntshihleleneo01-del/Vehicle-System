@@ -1,0 +1,189 @@
+/* ============================================
+   PREMIUM DARK & GOLD THEME
+   Vehicle Identification System
+   ============================================ */
+
+.root {
+    -fx-font-family: 'Segoe UI', 'Montserrat', 'Poppins', 'Roboto', sans-serif;
+}
+
+/* Main Container */
+.main-container {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #f5f0ff, #e8e0ff);
+}
+
+/* Glassmorphism Effect Cards */
+.glass-card {
+    -fx-background-color: rgba(255,255,255,0.94);
+    -fx-background-radius: 28;
+    -fx-effect: dropshadow(gaussian, rgba(100,60,120,0.12), 25, 0, 0, 8);
+    -fx-border-color: #d4af37;
+    -fx-border-width: 1;
+    -fx-border-radius: 28;
+}
+
+/* Premium Card */
+.premium-card {
+    -fx-background-color: white;
+    -fx-background-radius: 20;
+    -fx-effect: dropshadow(gaussian, rgba(100,60,120,0.08), 10, 0, 0, 2);
+    -fx-border-color: #d4af37;
+    -fx-border-width: 1;
+    -fx-border-radius: 20;
+}
+
+/* Gold Header */
+.gold-header {
+    -fx-background-color: linear-gradient(to right, #d4af37, #f0c060, #d4af37);
+    -fx-padding: 18 25;
+}
+
+/* Buttons */
+.btn-primary {
+    -fx-background-color: linear-gradient(to right, #9b59b6, #b87bc9);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-padding: 12;
+    -fx-background-radius: 12;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: linear-gradient(to right, #b87bc9, #9b59b6);
+    -fx-effect: dropshadow(gaussian, #9b59b6, 8, 0, 0, 2);
+}
+
+.btn-danger {
+    -fx-background-color: #2c1a4a;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 8 25;
+    -fx-background-radius: 20;
+    -fx-cursor: hand;
+}
+
+.btn-secondary {
+    -fx-background-color: #d4af37;
+    -fx-text-fill: #2c1a4a;
+    -fx-font-weight: bold;
+    -fx-padding: 8 20;
+    -fx-background-radius: 12;
+    -fx-cursor: hand;
+}
+
+/* Form Fields */
+.form-field {
+    -fx-background-color: #faf5ff;
+    -fx-border-color: #d4af37;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 12 18;
+    -fx-text-fill: #2c1a4a;
+    -fx-prompt-text-fill: #b8a8d0;
+    -fx-font-size: 13px;
+}
+
+.form-field:focused {
+    -fx-border-color: #9b59b6;
+    -fx-border-width: 2;
+}
+
+/* TableView */
+.premium-table {
+    -fx-background-color: #faf5ff;
+    -fx-border-color: #d4af37;
+    -fx-border-radius: 12;
+}
+
+.premium-table .column-header-background {
+    -fx-background-color: #9b59b6;
+    -fx-background-radius: 12 12 0 0;
+}
+
+.premium-table .column-header {
+    -fx-background-color: transparent;
+}
+
+.premium-table .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.premium-table .table-row-cell {
+    -fx-background-color: #faf5ff;
+    -fx-border-color: #d4af37;
+    -fx-border-width: 0 0 1 0;
+}
+
+.premium-table .table-row-cell:odd {
+    -fx-background-color: #f0eaff;
+}
+
+.premium-table .table-row-cell:selected {
+    -fx-background-color: #d4af37;
+}
+
+/* Tab Pane */
+.premium-tab-pane .tab-header-background {
+    -fx-background-color: transparent;
+}
+
+.premium-tab-pane .tab {
+    -fx-background-color: #faf5ff;
+    -fx-border-color: #d4af37;
+    -fx-border-width: 1 1 0 1;
+    -fx-border-radius: 12 12 0 0;
+}
+
+.premium-tab-pane .tab:selected {
+    -fx-background-color: #9b59b6;
+}
+
+.premium-tab-pane .tab:selected .tab-label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.premium-tab-pane .tab .tab-label {
+    -fx-text-fill: #2c1a4a;
+}
+
+/* Menu Bar */
+.premium-menu-bar {
+    -fx-background-color: white;
+    -fx-border-color: #d4af37;
+    -fx-border-width: 0 0 1 0;
+}
+
+.premium-menu-bar .menu {
+    -fx-text-fill: #2c1a4a;
+}
+
+/* Progress Bar */
+.premium-progress-bar {
+    -fx-accent: #9b59b6;
+}
+
+/* Labels */
+.label-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-fill: #9b59b6;
+    -fx-letter-spacing: 1px;
+}
+
+.label-gold {
+    -fx-text-fill: #d4af37;
+    -fx-font-weight: bold;
+}
+
+/* ComboBox */
+.premium-combo {
+    -fx-background-color: #faf5ff;
+    -fx-border-color: #d4af37;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 8;
+}

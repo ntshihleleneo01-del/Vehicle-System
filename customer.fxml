@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.shape.Rectangle?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.vehicless.controller.CustomerController"
+            prefHeight="700" prefWidth="1200"
+            style="-fx-background-color: linear-gradient(145deg, #f5f0ff 0%, #e8e0ff 50%, #f0eaff 100%);">
+
+    <VBox spacing="0" AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0"
+          AnchorPane.rightAnchor="0" AnchorPane.bottomAnchor="0">
+
+        <!-- Menu Bar -->
+        <MenuBar style="-fx-background-color: white; -fx-border-color: #d4af37; -fx-border-width: 0 0 1 0;">
+            <Menu text="FILE">
+                <MenuItem text="Refresh" onAction="#refreshData"/>
+                <SeparatorMenuItem/>
+                <MenuItem text="Logout" onAction="#handleLogout"/>
+                <SeparatorMenuItem/>
+                <MenuItem text="Exit" onAction="#handleExit"/>
+            </Menu>
+            <Menu text="ACTIONS">
+                <MenuItem text="Submit Query" onAction="#submitQuery"/>
+                <MenuItem text="Request Insurance Renewal" onAction="#requestRenewal"/>
+            </Menu>
+            <Menu text="HELP">
+                <MenuItem text="My Profile" onAction="#showProfile"/>
+                <MenuItem text="Edit Profile" onAction="#editProfile"/>
+                <SeparatorMenuItem/>
+                <MenuItem text="About" onAction="#showAbout"/>
+            </Menu>
+        </MenuBar>
+
+        <!-- Gold Header -->
+        <HBox alignment="CENTER_LEFT" spacing="15"
+              style="-fx-background-color: linear-gradient(145deg, #f5f0ff 0%, #e8e0ff 50%, #f0eaff 100%);">
+            <Text text="👤" style="-fx-font-size: 28px;"/>
+            <Text text="CUSTOMER PORTAL" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-fill: #2c1a4a; -fx-letter-spacing: 2px;" HBox.hgrow="ALWAYS"/>
+            <Label fx:id="welcomeLabel" text="Welcome" style="-fx-font-size: 14px; -fx-fill: #2c1a4a; -fx-font-weight: bold;"/>
+            <Button text="LOGOUT" onAction="#handleLogout"
+                    style="-fx-background-color: #2c1a4a; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 25; -fx-background-radius: 20; -fx-cursor: hand;"/>
+        </HBox>
+
+        <HBox spacing="20" style="-fx-padding: 25;">
+
+            <!-- LEFT PANEL - MY VEHICLES -->
+            <VBox spacing="15" prefWidth="350"
+                  style="-fx-background-color: white; -fx-background-radius: 20; -fx-border-color: #d4af37; -fx-border-width: 1; -fx-border-radius: 20; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(100,60,120,0.08), 10, 0, 0, 2);">
+
+                <Text text="🚗 MY VEHICLES" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-fill: #9b59b6; -fx-letter-spacing: 1px;"/>
+                <Rectangle style="-fx-fill: linear-gradient(to right, #d4af37, #9b59b6);" width="60" height="2"/>
+
+                <ListView fx:id="vehicleListView" prefHeight="200"
+                          style="-fx-background-color: #faf5ff; -fx-border-color: #d4af37; -fx-border-radius: 12;"/>
+
+                <Text text="📄 VEHICLE DETAILS" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-fill: #9b59b6; -fx-padding: 10 0 5 0;"/>
+                <TextArea fx:id="vehicleDetailsArea" prefHeight="180" editable="false"
+                          style="-fx-background-color: #faf5ff; -fx-border-color: #d4af37; -fx-border-radius: 12; -fx-padding: 10;"/>
+
+                <Button text="ASK QUESTION ABOUT THIS VEHICLE" onAction="#submitQuery"
+                        style="-fx-background-color: linear-gradient(to right, #9b59b6, #b87bc9); -fx-text-fill: white; -fx-padding: 12; -fx-background-radius: 12; -fx-cursor: hand;"/>
+
+            </VBox>
+
+            <!-- RIGHT PANEL - VEHICLE RECORDS -->
+            <VBox spacing="15" HBox.hgrow="ALWAYS"
+                  style="-fx-background-color: white; -fx-background-radius: 20; -fx-border-color: #d4af37; -fx-border-width: 1; -fx-border-radius: 20; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(100,60,120,0.08), 10, 0, 0, 2);">
+
+                <Text text="📋 VEHICLE RECORDS" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-fill: #9b59b6; -fx-letter-spacing: 1px;"/>
+                <Rectangle style="-fx-fill: linear-gradient(to right, #d4af37, #9b59b6);" width="80" height="2"/>
+
+                <TabPane style="-fx-background-color: transparent;">
+
+                    <Tab text="SERVICE HISTORY">
+                        <VBox spacing="10" style="-fx-padding: 10;">
+                            <TableView fx:id="serviceTable" prefHeight="350"
+                                       style="-fx-background-color: #faf5ff; -fx-border-color: #d4af37; -fx-border-radius: 12;">
+                                <columns>
+                                    <TableColumn fx:id="colServiceId" text="SERVICE ID" prefWidth="80"/>
+                                    <TableColumn fx:id="colServiceVehicleId" text="VEHICLE ID" prefWidth="80"/>
+                                    <TableColumn fx:id="colServiceDate" text="DATE" prefWidth="100"/>
+                                    <TableColumn fx:id="colServiceType" text="TYPE" prefWidth="100"/>
+                                    <TableColumn fx:id="colServiceDesc" text="DESCRIPTION" prefWidth="180"/>
+                                    <TableColumn fx:id="colServiceCost" text="COST" prefWidth="80"/>
+                                    <TableColumn fx:id="colServicePaymentStatus" text="PAYMENT" prefWidth="80"/>
+                                    <TableColumn fx:id="colWorkshop" text="WORKSHOP" prefWidth="120"/>
+                                </columns>
+                            </TableView>
+                            <Button text="PAY SELECTED SERVICE" onAction="#payService"
+                                    style="-fx-background-color: #d4af37; -fx-text-fill: #2c1a4a; -fx-font-weight: bold; -fx-padding: 8; -fx-background-radius: 12; -fx-cursor: hand;"/>
+                        </VBox>
+                    </Tab>
+
+                    <Tab text="VIOLATIONS">
+                        <VBox spacing="10" style="-fx-padding: 10;">
+                            <TableView fx:id="violationTable" prefHeight="350"
+                                       style="-fx-background-color: #faf5ff; -fx-border-color: #d4af37; -fx-border-radius: 12;">
+                                <columns>
+                                    <TableColumn fx:id="colViolationId" text="VIOLATION ID" prefWidth="80"/>
+                                    <TableColumn fx:id="colViolationVehicleId" text="VEHICLE ID" prefWidth="80"/>
+                                    <TableColumn fx:id="colViolationDate" text="DATE" prefWidth="100"/>
+                                    <TableColumn fx:id="colViolationType" text="TYPE" prefWidth="100"/>
+                                    <TableColumn fx:id="colFineAmount" text="FINE" prefWidth="80"/>
+                                    <TableColumn fx:id="colViolationStatus" text="STATUS" prefWidth="80"/>
+                                    <TableColumn fx:id="colViolationPaymentStatus" text="PAYMENT" prefWidth="80"/>
+                                    <TableColumn fx:id="colLocation" text="LOCATION" prefWidth="140"/>
+                                </columns>
+                            </TableView>
+                            <Button text="PAY SELECTED FINE" onAction="#payViolation"
+                                    style="-fx-background-color: #d4af37; -fx-text-fill: #2c1a4a; -fx-font-weight: bold; -fx-padding: 8; -fx-background-radius: 12; -fx-cursor: hand;"/>
+                        </VBox>
+                    </Tab>
+
+                    <Tab text="INSURANCE">
+                        <VBox spacing="10" style="-fx-padding: 10;">
+                            <TableView fx:id="insuranceTable" prefHeight="320"
+                                       style="-fx-background-color: #faf5ff; -fx-border-color: #d4af37; -fx-border-radius: 12;">
+                                <columns>
+                                    <TableColumn fx:id="colInsuranceId" text="INSURANCE ID" prefWidth="80"/>
+                                    <TableColumn fx:id="colInsuranceVehicleId" text="VEHICLE ID" prefWidth="80"/>
+                                    <TableColumn fx:id="colProvider" text="PROVIDER" prefWidth="130"/>
+                                    <TableColumn fx:id="colPolicyNumber" text="POLICY" prefWidth="130"/>
+                                    <TableColumn fx:id="colInsuranceType" text="TYPE" prefWidth="100"/>
+                                    <TableColumn fx:id="colStartDate" text="START" prefWidth="100"/>
+                                    <TableColumn fx:id="colExpiryDate" text="EXPIRY" prefWidth="100"/>
+                                    <TableColumn fx:id="colPremiumAmount" text="PREMIUM" prefWidth="80"/>
+                                    <TableColumn fx:id="colInsuranceStatus" text="STATUS" prefWidth="80"/>
+                                </columns>
+                            </TableView>
+                        </VBox>
+                    </Tab>
+
+                    <Tab text="MY QUERIES">
+                        <VBox spacing="10" style="-fx-padding: 10;">
+                            <TableView fx:id="queriesTable" prefHeight="300"
+                                       style="-fx-background-color: #faf5ff; -fx-border-color: #d4af37; -fx-border-radius: 12;">
+                                <columns>
+                                    <TableColumn fx:id="colQueryId" text="QUERY ID" prefWidth="80"/>
+                                    <TableColumn fx:id="colQueryCustomerId" text="CUSTOMER ID" prefWidth="80"/>
+                                    <TableColumn fx:id="colQueryVehicleId" text="VEHICLE ID" prefWidth="80"/>
+                                    <TableColumn fx:id="colQueryDate" text="DATE" prefWidth="100"/>
+                                    <TableColumn fx:id="colQueryText" text="QUESTION" prefWidth="220"/>
+                                    <TableColumn fx:id="colResponseText" text="RESPONSE" prefWidth="220"/>
+                                    <TableColumn fx:id="colQueryStatus" text="STATUS" prefWidth="80"/>
+                                </columns>
+                            </TableView>
+                            <HBox spacing="10">
+                                <TextArea fx:id="newQueryArea" promptText="TYPE YOUR QUESTION HERE..." prefHeight="60" HBox.hgrow="ALWAYS"
+                                          style="-fx-background-color: #faf5ff; -fx-border-color: #d4af37; -fx-border-radius: 12; -fx-padding: 10;"/>
+                                <Button text="SUBMIT" onAction="#submitQuery"
+                                        style="-fx-background-color: linear-gradient(to right, #9b59b6, #b87bc9); -fx-text-fill: white; -fx-padding: 10 20; -fx-background-radius: 12; -fx-cursor: hand;"/>
+                            </HBox>
+                        </VBox>
+                    </Tab>
+
+                </TabPane>
+
+                <Label fx:id="statusLabel" text="READY" style="-fx-text-fill: #9b59b6; -fx-padding: 5 0 0 0;"/>
+
+            </VBox>
+
+        </HBox>
+
+    </VBox>
+</AnchorPane>

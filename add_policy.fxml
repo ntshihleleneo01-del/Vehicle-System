@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.shape.Rectangle?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.vehicless.controller.AddPolicyController"
+            prefHeight="600" prefWidth="500"
+            style="-fx-background-color: linear-gradient(145deg, #f5f0ff 0%, #e8e0ff 50%, #f0eaff 100%);">
+
+    <VBox spacing="0" AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0"
+          AnchorPane.rightAnchor="0" AnchorPane.bottomAnchor="0">
+
+        <HBox alignment="CENTER_LEFT" spacing="15"
+              style="-fx-background: linear-gradient(145deg, #f5f0ff 0%, #e8e0ff 50%, #f0eaff 100%);">
+            <Text text="+" style="-fx-font-size: 24px; -fx-fill: #2c1a4a;"/>
+            <Text text="ADD INSURANCE POLICY" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-fill: #2c1a4a; -fx-letter-spacing: 2px;" HBox.hgrow="ALWAYS"/>
+            <Button text="CLOSE" onAction="#close"
+                    style="-fx-background-color: #2c1a4a; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 20; -fx-background-radius: 20; -fx-cursor: hand;"/>
+        </HBox>
+
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+            <VBox spacing="20" style="-fx-padding: 25;">
+
+                <VBox spacing="12" style="-fx-background-color: white; -fx-background-radius: 20; -fx-border-color: #d4af37; -fx-border-width: 1; -fx-border-radius: 20; -fx-padding: 20;">
+
+                    <Text text="SELECT VEHICLE" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-fill: #9b59b6;"/>
+                    <ComboBox fx:id="vehicleCombo" promptText="CHOOSE VEHICLE" style="-fx-background-color: #faf5ff; -fx-border-color: #d4af37; -fx-border-radius: 12; -fx-padding: 10;" maxWidth="Infinity"/>
+
+                    <Separator style="-fx-background-color: #d4af37;"/>
+
+                    <Text text="INSURANCE DETAILS" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-fill: #9b59b6;"/>
+
+                    <TextField fx:id="providerField" promptText="INSURANCE PROVIDER" style="-fx-background-color: #faf5ff; -fx-border-color: #d4af37; -fx-border-radius: 12; -fx-padding: 10;"/>
+                    <TextField fx:id="policyNumberField" promptText="POLICY NUMBER" style="-fx-background-color: #faf5ff; -fx-border-color: #d4af37; -fx-border-radius: 12; -fx-padding: 10;"/>
+
+                    <Text text="INSURANCE TYPE" style="-fx-font-size: 12px; -fx-fill: #2c1a4a; -fx-font-weight: bold;"/>
+                    <ComboBox fx:id="insuranceTypeCombo" promptText="SELECT TYPE" style="-fx-background-color: #faf5ff; -fx-border-color: #d4af37; -fx-border-radius: 12; -fx-padding: 10;" maxWidth="Infinity"/>
+
+                    <Text text="DATES" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-fill: #9b59b6; -fx-padding: 10 0 0 0;"/>
+
+                    <DatePicker fx:id="startDatePicker" promptText="START DATE" style="-fx-background-color: #faf5ff; -fx-border-color: #d4af37; -fx-border-radius: 12; -fx-padding: 8;" maxWidth="Infinity"/>
+                    <DatePicker fx:id="expiryDatePicker" promptText="EXPIRY DATE" style="-fx-background-color: #faf5ff; -fx-border-color: #d4af37; -fx-border-radius: 12; -fx-padding: 8;" maxWidth="Infinity"/>
+
+                    <Text text="PREMIUM AMOUNT" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-fill: #9b59b6; -fx-padding: 10 0 0 0;"/>
+                    <TextField fx:id="premiumField" promptText="PREMIUM AMOUNT (M)" style="-fx-background-color: #faf5ff; -fx-border-color: #d4af37; -fx-border-radius: 12; -fx-padding: 10;"/>
+
+                </VBox>
+
+                <Button text="ADD POLICY" onAction="#addPolicy"
+                        style="-fx-background-color: linear-gradient(to right, #9b59b6, #b87bc9); -fx-text-fill: white; -fx-padding: 10; -fx-background-radius: 12; -fx-cursor: hand;" maxWidth="Infinity"/>
+
+                <Label fx:id="statusLabel" text="" style="-fx-text-fill: #9b59b6; -fx-font-size: 12px;"/>
+
+            </VBox>
+        </ScrollPane>
+
+    </VBox>
+</AnchorPane>

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.shape.Rectangle?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.vehicless.controller.InsuranceController"
+            prefHeight="700" prefWidth="1200"
+            style="-fx-background-color: linear-gradient(145deg, #f5f0ff 0%, #e8e0ff 50%, #f0eaff 100%);">
+
+    <VBox spacing="0" AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0"
+          AnchorPane.rightAnchor="0" AnchorPane.bottomAnchor="0">
+
+        <MenuBar style="-fx-background-color: white; -fx-border-color: #d4af37; -fx-border-width: 0 0 1 0;">
+            <Menu text="FILE">
+                <MenuItem text="Refresh" onAction="#refreshData"/>
+                <SeparatorMenuItem/>
+                <MenuItem text="Logout" onAction="#handleLogout"/>
+                <SeparatorMenuItem/>
+                <MenuItem text="Exit" onAction="#handleExit"/>
+            </Menu>
+            <Menu text="POLICIES">
+                <MenuItem text="Add New Policy" onAction="#openAddPolicy"/>
+                <MenuItem text="View All Policies" onAction="#refreshData"/>
+            </Menu>
+            <Menu text="REPORTS">
+                <MenuItem text="Expiring Soon" onAction="#viewExpiringPolicies"/>
+                <MenuItem text="Generate Report" onAction="#generateReport"/>
+            </Menu>
+            <Menu text="HELP">
+                <MenuItem text="About" onAction="#showAbout"/>
+            </Menu>
+        </MenuBar>
+
+        <HBox alignment="CENTER_LEFT" spacing="15"
+              style="-fx-background: linear-gradient(145deg, #f5f0ff 0%, #e8e0ff 50%, #f0eaff 100%);">
+            <Text text="🏢" style="-fx-font-size: 28px;"/>
+            <Text text="INSURANCE MANAGEMENT" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-fill: #2c1a4a; -fx-letter-spacing: 2px;" HBox.hgrow="ALWAYS"/>
+            <Button text="ADD POLICY" onAction="#openAddPolicy"
+                    style="-fx-background-color: #2c1a4a; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 25; -fx-background-radius: 20; -fx-cursor: hand;"/>
+            <Button text="LOGOUT" onAction="#handleLogout"
+                    style="-fx-background-color: #dc3545; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 25; -fx-background-radius: 20; -fx-cursor: hand;"/>
+        </HBox>
+
+        <HBox spacing="20" style="-fx-padding: 25;">
+
+            <!-- LEFT PANEL - STATISTICS -->
+            <VBox spacing="15" prefWidth="320"
+                  style="-fx-background-color: white; -fx-background-radius: 20; -fx-border-color: #d4af37; -fx-border-width: 1; -fx-border-radius: 20; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(100,60,120,0.08), 10, 0, 0, 2);">
+
+                <Text text="📊 INSURANCE STATISTICS" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-fill: #9b59b6; -fx-letter-spacing: 1px;"/>
+                <Rectangle style="-fx-fill: linear-gradient(to right, #d4af37, #9b59b6);" width="80" height="2"/>
+
+                <VBox spacing="10">
+                    <Text text="Total Active Policies:" style="-fx-font-size: 12px; -fx-fill: #2c1a4a;"/>
+                    <Label fx:id="totalActiveLabel" text="0" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-fill: #9b59b6;"/>
+
+                    <Text text="Total Expired Policies:" style="-fx-font-size: 12px; -fx-fill: #2c1a4a;"/>
+                    <Label fx:id="totalExpiredLabel" text="0" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-fill: #dc3545;"/>
+
+                    <Text text="Expiring in 30 Days:" style="-fx-font-size: 12px; -fx-fill: #2c1a4a;"/>
+                    <Label fx:id="expiringSoonLabel" text="0" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-fill: #ffc107;"/>
+
+                    <Separator style="-fx-background-color: #d4af37;"/>
+
+                    <Text text="Total Premium Collected:" style="-fx-font-size: 12px; -fx-fill: #2c1a4a;"/>
+                    <Label fx:id="totalPremiumLabel" text=" " style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-fill: #9b59b6;"/>
+                </VBox>
+
+            </VBox>
+
+            <!-- RIGHT PANEL - INSURANCE TABLE -->
+            <VBox spacing="15" HBox.hgrow="ALWAYS"
+                  style="-fx-background-color: white; -fx-background-radius: 20; -fx-border-color: #d4af37; -fx-border-width: 1; -fx-border-radius: 20; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(100,60,120,0.08), 10, 0, 0, 2);">
+
+                <Text text="📋 ALL INSURANCE POLICIES" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-fill: #9b59b6; -fx-letter-spacing: 1px;"/>
+                <Rectangle style="-fx-fill: linear-gradient(to right, #d4af37, #9b59b6);" width="80" height="2"/>
+
+                <TableView fx:id="insuranceTable" prefHeight="450" style="-fx-background-color: #faf5ff; -fx-border-color: #d4af37; -fx-border-radius: 12;">
+                    <columns>
+                        <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                        <TableColumn fx:id="colVehicleReg" text="VEHICLE REG" prefWidth="120"/>
+                        <TableColumn fx:id="colVehicleInfo" text="VEHICLE INFO" prefWidth="150"/>
+                        <TableColumn fx:id="colProvider" text="PROVIDER" prefWidth="120"/>
+                        <TableColumn fx:id="colPolicyNumber" text="POLICY NUMBER" prefWidth="130"/>
+                        <TableColumn fx:id="colType" text="TYPE" prefWidth="100"/>
+                        <TableColumn fx:id="colStartDate" text="START DATE" prefWidth="100"/>
+                        <TableColumn fx:id="colExpiryDate" text="EXPIRY DATE" prefWidth="100"/>
+                        <TableColumn fx:id="colPremium" text="PREMIUM" prefWidth="80"/>
+                        <TableColumn fx:id="colStatus" text="STATUS" prefWidth="80"/>
+                    </columns>
+                </TableView>
+
+                <HBox spacing="10">
+                    <Button text="REFRESH" onAction="#refreshData" style="-fx-background-color: #d4af37; -fx-text-fill: #2c1a4a; -fx-padding: 8 20; -fx-background-radius: 12; -fx-cursor: hand;"/>
+                    <Button text="RENEW SELECTED" onAction="#renewSelected" style="-fx-background-color: linear-gradient(to right, #9b59b6, #b87bc9); -fx-text-fill: white; -fx-padding: 8 20; -fx-background-radius: 12; -fx-cursor: hand;"/>
+                    <Button text="DELETE SELECTED" onAction="#deleteSelected" style="-fx-background-color: #dc3545; -fx-text-fill: white; -fx-padding: 8 20; -fx-background-radius: 12; -fx-cursor: hand;"/>
+                </HBox>
+
+                <Label fx:id="statusLabel" text="READY" style="-fx-text-fill: #9b59b6; -fx-padding: 10 0 0 0;"/>
+
+            </VBox>
+
+        </HBox>
+
+    </VBox>
+</AnchorPane>

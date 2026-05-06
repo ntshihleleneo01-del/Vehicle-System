@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.shape.Rectangle?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.vehicless.controller.QueryController"
+            prefHeight="700" prefWidth="1200"
+            style="-fx-background-color: linear-gradient(145deg, #f5f0ff 0%, #e8e0ff 50%, #f0eaff 100%);">
+
+    <VBox spacing="0" AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0"
+          AnchorPane.rightAnchor="0" AnchorPane.bottomAnchor="0">
+
+        <MenuBar style="-fx-background-color: white; -fx-border-color: #d4af37; -fx-border-width: 0 0 1 0;">
+            <Menu text="FILE">
+                <MenuItem text="Refresh" onAction="#refreshQueries"/>
+                <SeparatorMenuItem/>
+                <MenuItem text="Logout" onAction="#handleLogout"/>
+                <SeparatorMenuItem/>
+                <MenuItem text="Exit" onAction="#handleExit"/>
+            </Menu>
+            <Menu text="HELP">
+                <MenuItem text="About" onAction="#showAbout"/>
+            </Menu>
+        </MenuBar>
+
+        <HBox alignment="CENTER_LEFT" spacing="15"
+              style="-fx-background-color: linear-gradient(145deg, #f5f0ff 0%, #e8e0ff 50%, #f0eaff 100%);">
+            <Text text="💬" style="-fx-font-size: 28px;"/>
+            <Text text="CUSTOMER QUERY MANAGEMENT" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-fill: #2c1a4a; -fx-letter-spacing: 2px;" HBox.hgrow="ALWAYS"/>
+            <Button text="BACK" onAction="#goBack"
+                    style="-fx-background-color: #2c1a4a; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 25; -fx-background-radius: 20; -fx-cursor: hand;"/>
+            <Button text="LOGOUT" onAction="#handleLogout"
+                    style="-fx-background-color: #2c1a4a; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 25; -fx-background-radius: 20; -fx-cursor: hand;"/>
+        </HBox>
+
+        <HBox spacing="20" style="-fx-padding: 25;">
+
+            <VBox spacing="15" HBox.hgrow="ALWAYS"
+                  style="-fx-background-color: white; -fx-background-radius: 20; -fx-border-color: #d4af37; -fx-border-width: 1; -fx-border-radius: 20; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(100,60,120,0.08), 10, 0, 0, 2);">
+
+                <Text text="📋 CUSTOMER QUESTIONS" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-fill: #9b59b6; -fx-letter-spacing: 1px;"/>
+                <Rectangle style="-fx-fill: linear-gradient(to right, #d4af37, #9b59b6);" width="80" height="2"/>
+
+                <TableView fx:id="queryTable" prefHeight="500" style="-fx-background-color: #faf5ff; -fx-border-color: #d4af37; -fx-border-radius: 12;">
+                    <columns>
+                        <TableColumn fx:id="colQueryId" text="ID" prefWidth="50"/>
+                        <TableColumn fx:id="colCustomerName" text="CUSTOMER" prefWidth="150"/>
+                        <TableColumn fx:id="colVehicleReg" text="VEHICLE" prefWidth="120"/>
+                        <TableColumn fx:id="colQueryDate" text="DATE" prefWidth="100"/>
+                        <TableColumn fx:id="colQueryText" text="QUESTION" prefWidth="300"/>
+                        <TableColumn fx:id="colQueryStatus" text="STATUS" prefWidth="100"/>
+                    </columns>
+                </TableView>
+
+                <Button text="REFRESH QUERIES" onAction="#refreshQueries" style="-fx-background-color: linear-gradient(to right, #9b59b6, #b87bc9); -fx-text-fill: white; -fx-padding: 8 20; -fx-background-radius: 12; -fx-cursor: hand;"/>
+
+            </VBox>
+
+            <VBox spacing="15" prefWidth="400"
+                  style="-fx-background-color: white; -fx-background-radius: 20; -fx-border-color: #d4af37; -fx-border-width: 1; -fx-border-radius: 20; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(100,60,120,0.08), 10, 0, 0, 2);">
+
+                <Text text="✍️ RESPOND TO QUERY" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-fill: #9b59b6; -fx-letter-spacing: 1px;"/>
+                <Rectangle style="-fx-fill: linear-gradient(to right, #d4af37, #9b59b6);" width="80" height="2"/>
+
+                <Label fx:id="selectedQueryLabel" text="No query selected"
+                       style="-fx-background-color: #faf5ff; -fx-border-color: #d4af37; -fx-border-radius: 12; -fx-padding: 10; -fx-text-fill: #2c1a4a;"/>
+
+                <Text text="CUSTOMER QUESTION:" style="-fx-font-size: 12px; -fx-fill: #9b59b6; -fx-font-weight: bold;"/>
+                <TextArea fx:id="questionArea" editable="false" prefHeight="100"
+                          style="-fx-background-color: #faf5ff; -fx-border-color: #d4af37; -fx-border-radius: 12; -fx-padding: 10;"/>
+
+                <Text text="YOUR RESPONSE:" style="-fx-font-size: 12px; -fx-fill: #9b59b6; -fx-font-weight: bold;"/>
+                <TextArea fx:id="responseArea" promptText="Type your response here..." prefHeight="150"
+                          style="-fx-background-color: #faf5ff; -fx-border-color: #d4af37; -fx-border-radius: 12; -fx-padding: 10;"/>
+
+                <HBox spacing="10">
+                    <Button text="MARK IN PROGRESS" onAction="#markInProgress"
+                            style="-fx-background-color: linear-gradient(to right, #9b59b6, #b87bc9); -fx-text-fill: white; -fx-padding: 8 20; -fx-background-radius: 12; -fx-cursor: hand;" HBox.hgrow="ALWAYS"/>
+                    <Button text="SEND RESPONSE" onAction="#sendResponse"
+                            style="-fx-background-color: linear-gradient(to right, #9b59b6, #b87bc9); -fx-text-fill: white; -fx-padding: 8; -fx-background-radius: 12; -fx-cursor: hand;" HBox.hgrow="ALWAYS"/>
+                </HBox>
+
+                <Label fx:id="statusLabel" text="READY" style="-fx-text-fill: #9b59b6; -fx-padding: 10 0 0 0;"/>
+
+            </VBox>
+
+        </HBox>
+
+    </VBox>
+</AnchorPane>
